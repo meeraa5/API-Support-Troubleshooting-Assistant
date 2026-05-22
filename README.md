@@ -60,9 +60,6 @@ UI: http://localhost:5173
 - Swap `docs.example.com` URLs for your team's real documentation
 - Optional later: searchable internal KB endpoint
 
-## Pitch framing (for interviews)
-
-> One thing I noticed from API support ecosystems is how important **standardized onboarding and troubleshooting documentation** is. I built a lightweight internal troubleshooting assistant that helps **standardize issue triage and escalation workflows** for common API integration problems — aligned with how support teams already work: onboarding, debugging, docs, GitHub references, and escalations.
 
 ## API
 
