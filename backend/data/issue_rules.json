@@ -1,0 +1,60 @@
+{
+  "api_types": {
+    "rest": {
+      "hints": ["Verify Content-Type: application/json", "Confirm HTTP verb matches OpenAPI operation"],
+      "docs": [{"title": "REST quickstart", "url": "https://docs.example.com/rest/quickstart"}]
+    },
+    "graphql": {
+      "hints": ["Inspect errors[] in GraphQL response body", "Validate query against schema in playground"],
+      "docs": [{"title": "GraphQL explorer", "url": "https://docs.example.com/graphql"}]
+    },
+    "websocket": {
+      "hints": ["Confirm handshake URL and subprotocol headers", "Check heartbeat/ping interval", "Review close codes in frame logs"],
+      "docs": [{"title": "WebSocket connection guide", "url": "https://docs.example.com/websocket"}]
+    },
+    "webhook": {
+      "hints": ["Verify signing secret and signature header", "Confirm endpoint returns 2xx within timeout", "Check retry delivery logs in dashboard"],
+      "docs": [{"title": "Webhooks & signatures", "url": "https://docs.example.com/webhooks"}]
+    }
+  },
+  "socket_issues": {
+    "connection_refused": {
+      "likely_causes": ["Wrong host/port", "Firewall blocking outbound", "Service not listening"],
+      "steps": ["Ping/telnet the endpoint from the same network", "Confirm TLS vs plain socket URL", "Try from a known-good network"]
+    },
+    "timeout": {
+      "likely_causes": ["Network latency", "Missing keep-alive", "Server overload"],
+      "steps": ["Increase client timeout for initial handshake", "Enable TCP keep-alive", "Check status page"]
+    },
+    "disconnect": {
+      "likely_causes": ["Idle timeout", "Proxy closing long connections", "Server-side rate limit on connections"],
+      "steps": ["Implement application-level ping", "Review max connection duration docs", "Log close code and reason"]
+    },
+    "tls_error": {
+      "likely_causes": ["Certificate mismatch", "Outdated TLS version", "Corporate SSL inspection"],
+      "steps": ["Verify hostname matches certificate SAN", "Use TLS 1.2+", "Test with openssl s_client"]
+    }
+  },
+  "auth_issues": {
+    "invalid_key": {
+      "likely_causes": ["Copy-paste error", "Revoked key", "Wrong environment key"],
+      "steps": ["Regenerate key in portal", "Compare key prefix with environment", "Ensure no trailing whitespace"]
+    },
+    "oauth_expired": {
+      "likely_causes": ["Refresh token not used", "Clock skew", "Revoked consent"],
+      "steps": ["Run refresh token flow", "Re-authorize application", "Sync system clock (NTP)"]
+    },
+    "signature_mismatch": {
+      "likely_causes": ["Wrong signing secret", "Body altered by proxy", "Timestamp outside tolerance window"],
+      "steps": ["Recompute HMAC on raw body", "Use documented header order", "Sync request timestamp within 5 min"]
+    }
+  },
+  "languages": {
+    "python": {"sdk": "pip install example-sdk", "sample": "https://github.com/example/tutorials/python"},
+    "javascript": {"sdk": "npm install @example/sdk", "sample": "https://github.com/example/tutorials/node"},
+    "java": {"sdk": "Maven: com.example:sdk", "sample": "https://github.com/example/tutorials/java"},
+    "csharp": {"sdk": "dotnet add package Example.Sdk", "sample": "https://github.com/example/tutorials/dotnet"},
+    "go": {"sdk": "go get github.com/example/sdk-go", "sample": "https://github.com/example/tutorials/go"},
+    "curl": {"sdk": "N/A — use curl examples", "sample": "https://github.com/example/tutorials/curl"}
+  }
+}

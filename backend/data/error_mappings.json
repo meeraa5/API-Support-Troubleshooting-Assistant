@@ -1,0 +1,123 @@
+{
+  "401": {
+    "label": "Unauthorized",
+    "likely_causes": [
+      "Missing or malformed Authorization header",
+      "Expired API key or OAuth token",
+      "Wrong environment credentials (sandbox vs production)",
+      "Clock skew causing JWT validation failure"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the client sends Authorization: Bearer <token> or the documented auth scheme",
+      "Verify the API key is active and scoped to the correct product",
+      "Check token expiry and refresh flow if using OAuth",
+      "Compare request against a working curl example from onboarding docs"
+    ],
+    "documentation": [
+      {"title": "Authentication overview", "url": "https://docs.example.com/auth"},
+      {"title": "API keys & scopes", "url": "https://docs.example.com/api-keys"}
+    ],
+    "escalation_level": "low",
+    "response_template": "Thanks for reaching out. A 401 typically means the request isn't authenticated correctly. Please verify your API key or bearer token is included in the Authorization header and matches the environment you're calling. I've linked our auth guide below—let us know if the issue persists after checking those items."
+  },
+  "403": {
+    "label": "Forbidden",
+    "likely_causes": [
+      "Valid credentials but insufficient permissions or scope",
+      "Account not provisioned for the requested API product",
+      "IP allowlist or org policy blocking the request"
+    ],
+    "troubleshooting_steps": [
+      "Confirm the API key role includes access to this endpoint",
+      "Verify the account is enabled for the API type in the developer portal",
+      "Check if your org requires IP allowlisting",
+      "Retry with a known-good admin or test key to isolate permission issues"
+    ],
+    "documentation": [
+      {"title": "Roles & permissions", "url": "https://docs.example.com/permissions"},
+      {"title": "Account provisioning", "url": "https://docs.example.com/onboarding"}
+    ],
+    "escalation_level": "medium",
+    "response_template": "A 403 indicates authentication succeeded but access was denied. Please review your API key scopes and account provisioning in the developer portal. If your setup looks correct, share your org ID and endpoint so we can verify entitlements on our side."
+  },
+  "404": {
+    "label": "Not Found",
+    "likely_causes": [
+      "Incorrect base URL or API version path",
+      "Resource ID does not exist or was deleted",
+      "Typo in endpoint path or HTTP method mismatch"
+    ],
+    "troubleshooting_steps": [
+      "Compare the full URL against the latest OpenAPI spec",
+      "Confirm API version prefix (e.g. /v2/) matches documentation",
+      "Verify the resource ID exists via GET list or dashboard",
+      "Ensure HTTP method matches the documented operation"
+    ],
+    "documentation": [
+      {"title": "Base URLs & versioning", "url": "https://docs.example.com/base-urls"},
+      {"title": "REST resource reference", "url": "https://docs.example.com/reference"}
+    ],
+    "escalation_level": "low",
+    "response_template": "404 usually means the URL path or resource ID doesn't match our API. Please double-check the base URL, version prefix, and resource identifier against our reference docs. Happy to review a redacted sample request if helpful."
+  },
+  "429": {
+    "label": "Rate Limited",
+    "likely_causes": [
+      "Exceeded per-second or per-day rate limits",
+      "Burst traffic without backoff/retries",
+      "Shared API key across too many clients"
+    ],
+    "troubleshooting_steps": [
+      "Inspect Retry-After and X-RateLimit-* response headers",
+      "Implement exponential backoff with jitter on 429",
+      "Review rate limit tiers in the developer portal",
+      "Distribute load or request a limit increase if sustained"
+    ],
+    "documentation": [
+      {"title": "Rate limits", "url": "https://docs.example.com/rate-limits"},
+      {"title": "Best practices: retries", "url": "https://docs.example.com/retries"}
+    ],
+    "escalation_level": "low",
+    "response_template": "You're hitting our rate limits (429). Check the Retry-After header and implement backoff between retries. Our rate limits doc outlines default quotas; contact us with your use case if you need a higher tier."
+  },
+  "500": {
+    "label": "Internal Server Error",
+    "likely_causes": [
+      "Transient platform incident",
+      "Malformed payload causing unhandled server path",
+      "Upstream dependency failure"
+    ],
+    "troubleshooting_steps": [
+      "Retry with idempotency key after a short delay",
+      "Capture X-Request-Id from response headers for correlation",
+      "Check status page for active incidents",
+      "If reproducible, capture minimal repro payload for engineering"
+    ],
+    "documentation": [
+      {"title": "Status page", "url": "https://status.example.com"},
+      {"title": "Error handling guide", "url": "https://docs.example.com/errors"}
+    ],
+    "escalation_level": "high",
+    "response_template": "We're sorry you encountered a 500. Please retry with backoff and share the X-Request-Id from the response if the error persists. We'll correlate on our side and escalate to engineering if needed."
+  },
+  "502": {
+    "label": "Bad Gateway",
+    "likely_causes": [
+      "Gateway timeout between edge and origin",
+      "Large payload or slow client read",
+      "Regional routing issue"
+    ],
+    "troubleshooting_steps": [
+      "Retry the request; note if failures are region-specific",
+      "Reduce payload size or paginate large requests",
+      "Check status page for gateway incidents",
+      "Capture timestamps and request ID for support ticket"
+    ],
+    "documentation": [
+      {"title": "Status page", "url": "https://status.example.com"},
+      {"title": "Timeouts & payload limits", "url": "https://docs.example.com/limits"}
+    ],
+    "escalation_level": "high",
+    "response_template": "502 errors often indicate a temporary gateway issue. Please retry and check our status page. If this continues, send us the request ID and approximate timestamps so we can investigate."
+  }
+}
